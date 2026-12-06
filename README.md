@@ -668,6 +668,9 @@ npm run fixtures render DIR && npm run fixtures check DIR
 
 `scripts/linkEval.ts` measures the link scanner against the hand labels in `tests/fixtures/`.
 
+On every push to main and every pull request, GitHub Actions (`.github/workflows/ci.yml`) runs the
+type check and `verify`, the unit tests, and the browser tests against the mocks.
+
 ## Known limits
 
 - There is no access control: the server binds to localhost and trusts whoever can reach it.
