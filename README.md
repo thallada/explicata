@@ -436,6 +436,8 @@ What is sent where:
   nodes, anchors and finding them again in a new revision; an article's HTML as text to select in.
 - **`src/core/format.ts`, `seed.ts`, `address.ts`** The text format, writing a parsed tree into the
   library under any node (an import), and a node's address.
+- **`src/core/vault.ts`, `scripts/vault.ts`** An Obsidian vault as a tree of a library, and the
+  sync that keeps it up to date (`npm run vault`).
 - **`server/`** Keeps the libraries (`libraries.ts`, each library on disk in `library.ts`, and
   per library its routes, notices, link discovery and reviewer in `bundle.ts`), relays updates
   between replicas and persists them, proxies model calls (`claude.ts`, `subscription.ts`,
@@ -532,6 +534,36 @@ older still (`EX_DATA/docs/`) must first be opened once by a version from before
 
 To go back: stop the server, move `libraries/` away and the backup's contents back, and check out
 the commit before libraries.
+
+### Obsidian vaults
+
+A folder of Markdown notes (an Obsidian vault) can be brought into a library as a tree, and kept up
+to date with it, through the running server:
+
+```sh
+npm run vault -- ~/notes/vault --title "My Notes"   # the first time: the folder and the tree's title
+npm run vault                                       # again, after the notes change: every vault synced before
+npm run vault -- --watch                            # …and again whenever a note is saved, until Ctrl-C
+```
+
+`--library` names the library (by id or name; the first by default), `--dry-run` says what would
+change, `--overwrite` is explained below and `--verbose` lists every link to a note the vault does
+not have. The vault is a top titled `--title` (a note at its root with that name is the top's
+text); each folder is a section (its map of content, "Heating MOC" in "04 Heating", is the
+section's text, and the notes follow in the order the map first lists them); each note is a
+section, and its headings are its sections. `[[wikilinks]]` (to a note, a `#heading` or an alias)
+and Markdown links become links on their words, footnotes become notes on "[1]", table rows and
+list items become paragraphs, bold becomes emphasis, and a line under each note gives its
+frontmatter's status, confidence, relevance and the date it was verified. The nodes are written as
+the model, as an import is.
+
+A sync changes only what changed in the vault: a changed note is updated in place, keeping its
+node, and so the notes, links and sections made on it in Explicata; a note moved to another folder
+is moved (a note is known by its file name); a deleted note is deleted, with what was made under
+it. Text edited in Explicata is never written over: while the vault's text is unchanged the edit is
+kept, and when both changed the sync says so and leaves it (`--overwrite` writes the vault's). What
+each vault was synced to, and the ids and text it wrote, is kept in `EX_DATA/vaults/`; delete a
+vault's file there, and its tree in the library, to bring it in again from scratch.
 
 ### The text format
 

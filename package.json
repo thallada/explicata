@@ -13,7 +13,8 @@
     "check": "tsc --noEmit",
     "verify": "tsx scripts/verify.ts",
     "fixtures": "tsx scripts/fixtures.ts",
-    "migrate": "tsx server/migrateLibraries.ts"
+    "migrate": "tsx server/migrateLibraries.ts",
+    "vault": "tsx scripts/vault.ts"
   },
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "^0.3.325",
