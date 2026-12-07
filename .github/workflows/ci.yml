@@ -55,6 +55,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       # The mock model, Wikipedia, pages and embeddings (playwright.config.ts): no network or keys.
       - run: npx playwright test --trace off
+        env:
+          # Software drawing makes the panes view's frames slower here than with a GPU (e2e/panes.spec.ts).
+          EX_E2E_PANES_BUDGET: 80
       - name: Keep the failures' screenshots and context
         if: failure()
         uses: actions/upload-artifact@v6
